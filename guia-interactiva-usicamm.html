@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Interactiva USICAMM · Educación Básica 2025</title>
+<style>
+:root{--guinda:#7A1C1C;--guinda2:#A93226;--dorado:#C9A227;--fondo:#FAF7F0;--tinta:#2B2B2B;--card:#fff;--verde:#0E6655;--azul:#1B4F72;--radio:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--fondo);color:var(--tinta);text-align:left}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--guinda),#4a0f0f);color:#fff;padding:12px 16px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.top-in{max-width:1100px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--guinda);display:grid;place-items:center;font-size:26px;font-weight:800}
+h1{font-size:19px;margin:0;line-height:1.2}
+.sub{font-size:12.5px;opacity:.92}
+nav.tabs{max-width:1100px;margin:14px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:2px solid #e5dcc8;background:#fff;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:14px}
+.tab.act{background:var(--guinda);color:#fff;border-color:var(--guinda)}
+main{max-width:1100px;margin:12px auto 60px;padding:0 12px}
+.panel{background:var(--card);border-radius:var(--radio);padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.07);border:1px solid #eee3cd}
+.grid2{display:grid;grid-template-columns:1fr 320px;gap:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0}
+.tema{border-radius:12px;padding:12px;color:#fff !important;cursor:pointer;border:0;text-align:left;min-height:86px}
+.tema b{display:block;font-size:15px;color:#fff !important}
+.tema small{opacity:.95;color:#fff !important}
+.tema.sel{outline:4px solid var(--dorado)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid #d9cba6;background:#fffdf4;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+button.btn{background:var(--guinda);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;font-size:15px}
+button.btn.sec{background:#fff;color:var(--guinda);border:2px solid var(--guinda)}
+button.btn.green{background:var(--verde)}
+button.btn:disabled{opacity:.5}
+.q{border:1px solid #eadfc3;border-radius:12px;padding:12px;margin:10px 0;background:#fffdf8}
+.q h3{margin:0 0 8px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:2px solid #e7ddc2;background:#fff;cursor:pointer;font-size:14.5px}
+.opt:hover{border-color:var(--dorado)}
+.opt.ok{background:#e8f8f0;border-color:#1e9e6a}
+.opt.bad{background:#fdecea;border-color:#c0392b}
+.opt:disabled{cursor:default}
+.expl{background:#fef6d8;border-left:5px solid var(--dorado);padding:8px 10px;border-radius:0 8px 8px 0;margin-top:8px;font-size:13.5px}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--dorado),var(--guinda2))}
+.memo{display:grid;gap:8px;margin:12px 0}
+.memo.g6{grid-template-columns:repeat(4,1fr)}
+.memo.g9{grid-template-columns:repeat(6,1fr)}
+.memo.g12{grid-template-columns:repeat(6,1fr)}
+@media(max-width:640px){.memo.g9,.memo.g12{grid-template-columns:repeat(4,1fr)}}
+.mcard{aspect-ratio:3/3.4;background:#fff;border:2px solid #d9cba6;border-radius:12px;display:grid;place-items:center;text-align:center;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:86px}
+.mcard small{font-weight:500;font-size:11.5px}
+.mcard.volteada{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.mcard.acierto{background:#e8f8f0;border-color:#1e9e6a;color:#0b5345}
+.flash{perspective:800px;max-width:640px;margin:12px auto}
+.fcard{background:#fff;border:2px solid #d9cba6;border-radius:16px;min-height:220px;display:grid;place-items:center;padding:22px;font-size:18px;text-align:center;cursor:pointer}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#5b5b5b}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:#fffdf4;border:1px solid #eadfc3;border-radius:12px;padding:10px;text-align:center}
+.kpi b{font-size:22px;display:block}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;background:#1a1a1a;color:#ffe58a;padding:6px 12px;border-radius:999px;display:inline-block}
+details{margin:8px 0;border:1px solid #eadfc3;border-radius:10px;background:#fffdf8}
+summary{padding:10px 12px;cursor:pointer;font-weight:800}
+details .cnt{padding:0 12px 12px;font-size:14px}
+input,select,textarea{font-size:14px;padding:9px 10px;border-radius:8px;border:1px solid #cbbf9e;width:100%}
+label{font-size:13px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.prog{font-size:13px}
+footer{max-width:1100px;margin:0 auto;padding:20px 12px;color:#777;font-size:12.5px}
+@media print{header.top,nav.tabs,.no-print{display:none!important}.panel{box-shadow:none;border:0}main{margin:0}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+button:focus-visible,.opt:focus-visible,.mcard:focus-visible,.fcard:focus-visible{outline:3px solid var(--dorado);outline-offset:2px}
+
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="src/styles.css">
+<header class="top"><div class="top-in">
+<div class="logo">📘</div>
+<div><h1>Guía Interactiva USICAMM · Educación Básica 2025</h1>
+<div class="sub">Estudia, practica y juega · NEM · Art. 3° · LGE · CTE · Currículo · Evaluación · Teorías · Inclusión — basada en tus 4 documentos</div></div>
+</div></header>
+<nav class="tabs no-print">
+<button type="button" class="tab act" data-tab="guia" onclick="switchTab('guia')">📚 Guía</button>
+<button type="button" class="tab" data-tab="examen" onclick="switchTab('examen')">📝 Examen</button>
+<button type="button" class="tab" data-tab="flash" onclick="switchTab('flash')">🔄 Flashcards</button>
+<button type="button" class="tab" data-tab="memo" onclick="switchTab('memo')">🃏 Memorama</button>
+<button type="button" class="tab" data-tab="rapido" onclick="switchTab('rapido')">⚡ V/F relámpago</button>
+<button type="button" class="tab" data-tab="crear" onclick="switchTab('crear')">✏️ Crear</button>
+</nav>
+<main>
+<!-- GUÍA -->
+<section id="p-guia" class="panel">
+<h2>📚 Guía de estudio por temas</h2>
+<p>Toca un tema para ver su resumen, claves y practicar. Todo el contenido está sintetizado de: <i>Guía de estudios USICAMM 2025, Nueva guía Educación Básica, Manual USICAMM 2025 y Memorama Prof. JB</i>.</p>
+<div id="guiaTemas" class="temas"></div>
+<div id="temaDetalle"><p style="color:#777">👆 Elige un tema para ver el resumen detallado.</p></div>
+<div class="q"><b>🧠 Cómo usar esta guía:</b> 1) Lee un tema · 2) Practícalo en <b>Examen</b> filtrando ese tema · 3) Refuérzalo con <b>Memorama</b> y <b>Flashcards</b> · 4) Crea tus propios reactivos en <b>Crear</b> (<span id="customCount">0</span> creados).</div>
+</section>
+<!-- EXAMEN -->
+<section id="p-examen" class="panel" hidden>
+<h2>📝 Simulador de examen USICAMM</h2>
+<div class="grid2"><div>
+<h3>1️⃣ Elige temas (manipulable)</h3>
+<div id="exTemas" class="chips"></div>
+<label><input type="checkbox" id="inclCustom" checked style="width:auto"> Incluir mis reactivos (<span id="customCount2">0</span>)</label>
+<h3>2️⃣ Configura</h3>
+<div class="row">
+<label>N° preguntas<br><select id="exNum"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option><option value="50">50</option></select></label>
+<label>Tiempo<br><select id="exTiempo"><option value="0">Sin límite</option><option value="20">20 min</option><option value="40">40 min</option><option value="60">60 min</option></select></label>
+<label><br><input type="checkbox" id="exMezclar" checked style="width:auto"> Mezclar preguntas y opciones</label>
+</div>
+<div class="row" style="margin-top:10px"><button type="button" class="btn" id="btnIniciar">▶ Iniciar examen</button><span class="timer" id="exTimer">⏱ sin límite</span></div>
+<div id="exCount" class="prog" style="margin-top:6px"></div>
+<hr><div id="exProg" class="prog"></div><div class="bar" id="exBar"><i style="width:0%"></i></div>
+<div id="exQ"><p>Configura y pulsa <b>Iniciar examen</b>.</p></div>
+<div id="exResultado"></div>
+</div><div>
+<h3>📊 Tu progreso</h3>
+<div id="exHist"></div>
+<div class="q"><b>💡 Tip USICAMM:</b> el examen real es de opción múltiple con casos. Lee el caso, identifica el tema (¿es CTE? ¿evaluación? ¿teoría?) y luego responde. Aquí cada reactivo trae explicación.</div>
+</div></div>
+</section>
+<!-- FLASH -->
+<section id="p-flash" class="panel" hidden>
+<h2>🔄 Flashcards</h2>
+<div class="row"><label>Filtrar<br><select id="flashFiltro"></select></label></div>
+<div id="flashBox"></div>
+</section>
+<!-- MEMO -->
+<section id="p-memo" class="panel" hidden>
+<h2>🃏 Memorama didáctico (término ↔ definición)</h2>
+<p>Encuentra cada término con su definición. Ideal para memorizar datos duros (cifras, acuerdos, autores).</p>
+<div class="row"><button type="button" class="btn sec" id="btnMemo6">Fácil (6 pares)</button><button type="button" class="btn sec" id="btnMemo9">Medio (9 pares)</button><button type="button" class="btn sec" id="btnMemo12">Difícil (12 pares)</button></div>
+<p id="memoInfo"></p>
+<div id="memoGrid" class="memo g9"></div>
+</section>
+<!-- RÁPIDO -->
+<section id="p-rapido" class="panel" hidden>
+<h2>⚡ Reto relámpago Verdadero / Falso — 60 segundos</h2>
+<p>Decide rápido si la afirmación es correcta. ¡Velocidad + precisión!</p>
+<div class="row"><button type="button" class="btn" id="btnRapido">▶ Empezar reto</button><span class="timer" id="rapTimer">⏱ 60s</span></div>
+<div id="rapQ" style="margin-top:10px"></div>
+</section>
+<!-- CREAR -->
+<section id="p-crear" class="panel" hidden>
+<h2>✏️ Crea tu material (manipulable)</h2>
+<p>Tus reactivos y tarjetas se guardan en este dispositivo y aparecen en Examen y Flashcards.</p>
+<h3>Nuevo reactivo tipo examen</h3>
+<div class="grid2"><div>
+<label>Tema<br><select id="cTema"></select></label>
+<label>Pregunta / caso<br><textarea id="cQ" rows="2" maxlength="500"></textarea></label>
+<label>Opción A (correcta por defecto, cámbiala abajo)<br><input id="cO0" maxlength="300"></label>
+<label>Opción B<br><input id="cO1" maxlength="300"></label>
+<label>Opción C<br><input id="cO2" maxlength="300"></label>
+<label>Opción D<br><input id="cO3" maxlength="300"></label>
+<label>Respuesta correcta<br><select id="cA"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+<label>Explicación<br><textarea id="cE" rows="2" maxlength="600"></textarea></label>
+<button type="button" class="btn" id="btnGuardarQ">Guardar reactivo</button>
+</div><div>
+<h3>Mis reactivos</h3><div id="misList"></div>
+<h3>Nueva flashcard</h3>
+<label>Frente<br><input id="fF" maxlength="300"></label>
+<label>Reverso<br><input id="fB" maxlength="500"></label>
+<button type="button" class="btn sec" id="btnGuardarF">Guardar tarjeta</button>
+<h3>Mis tarjetas</h3><div id="misFlash"></div>
+</div></div>
+</section>
+</main>
+<noscript><div class="panel"><h2>Esta guía necesita JavaScript activado.</h2></div></noscript>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer>Guía interactiva con fines de estudio · Sintetizada de los documentos proporcionados · Verifica siempre contra la normatividad vigente (Art. 3°, LGE, Acuerdos 14/08/22, 05/04/24, 14/12/23) · Tu progreso se guarda localmente en tu dispositivo.</footer>
+
+
+
+
+
+<script>
+// Banco de datos USICAMM Educación Básica — sintetizado de los 4 documentos adjuntos
+window.USICAMM_DATA = {
+temas: [
+ {id:"nem", nombre:"Nueva Escuela Mexicana", icono:"🇲🇽", color:"#7A1C1C",
+  resumen:`<ul>
+  <li><b>Qué es:</b> institución del Estado mexicano responsable de realizar el derecho a la educación; centro = formación integral de NNAJ.</li>
+  <li><b>Objetivo:</b> aprendizaje de excelencia, inclusivo, pluricultural, colaborativo y equitativo.</li>
+  <li><b>8 Principios NEM:</b> 1) Fomento identidad con México 2) Responsabilidad ciudadana 3) Honestidad 4) Participación en transformación de la sociedad 5) Respeto dignidad humana 6) Promoción interculturalidad 7) Cultura de paz 8) Respeto naturaleza y cuidado medio ambiente.</li>
+  <li><b>Criterios (Art.3º + LGE):</b> democrática, nacional, humanista, inclusiva, intercultural, integral y de excelencia.</li>
+  <li><b>Fines:</b> desarrollo integral, humanismo, pensamiento crítico, amor a la patria, respeto símbolos, derechos humanos e igualdad sustantiva, con base en progreso científico.</li>
+  <li><b>Comunidad</b> como núcleo integrador de enseñanza-aprendizaje (espacio social, cultural, político y productivo).</li>
+  </ul>`,
+  claves:["Centro: formación integral NNAJ","8 principios (memoriza lista)","Criterios: democrática, nacional, humanista, inclusiva, intercultural, integral, excelencia","Comunidad = núcleo integrador"]},
+ {id:"marco", nombre:"Art. 3° y Ley General de Educación", icono:"📜", color:"#1B4F72",
+  resumen:`<ul>
+  <li><b>Art. 3°:</b> Toda persona tiene derecho a la educación. El Estado (Federación, estados, CDMX, municipios) imparte y garantiza inicial, preescolar, primaria, secundaria, media superior y superior.</li>
+  <li><b>Obligatorias:</b> inicial + preescolar + primaria + secundaria = <b>Educación Básica</b>; Básica y Media Superior son obligatorias.</li>
+  <li><b>Características:</b> obligatoria, <b>universal, inclusiva, pública, gratuita y laica</b>.</li>
+  <li><b>LGE:</b> 11 Títulos, 181 artículos, 17 transitorios. Regula educación de Federación, estados, CDMX, municipios y particulares autorizados. Servicio público sujeto a rectoría del Estado.</li>
+  <li><b>Prioridad:</b> interés superior de NNAJ; equidad y excelencia, atención prioritaria a mayor rezago.</li>
+  <li><b>Financiamiento:</b> no menor al 8% del PIB (1% a superior e investigación).</li>
+  <li><b>Calendario:</b> 185 días mínimo – 200 máximo.</li>
+  <li><b>Federalismo:</b> Federal = planes y programas, calendario, libros de texto, normas control escolar. Estatal = prestar básica y normal, proponer contenidos regionales. Municipios = mantenimiento, luz/agua.</li>
+  </ul>`,
+  claves:["Básica = inicial+preescolar+primaria+secundaria","Universal, inclusiva, pública, gratuita y laica","LGE: 11-181-17","185-200 días","8% PIB"]},
+ {id:"cte", nombre:"CTE, PEMC y Mejora Continua", icono:"👥", color:"#0E6655",
+  resumen:`<ul>
+  <li><b>CTE:</b> instancia de colaboración y decisión (director + docentes + apoyo + supervisor). Acuerdo de lineamientos <b>05/04/24</b>.</li>
+  <li><b>8 Propósitos (Art.7):</b> 1) Construir proyecto educativo 2) Priorizar interés superior NNA 3) Espacios formación y autonomía profesional 4) Deliberar currículo 5) Contextualizar sintéticos 6) Planear/implementar/seguir mejora continua 7) Analizar logro aprendizajes 8) Abordar cualquier tema para mejora.</li>
+  <li><b>Sesiones:</b> 13 días por ciclo → 5 intensiva (previos al inicio) + 8 ordinaria. Extraordinarias: hasta 10 por caso fortuito/emergencia.</li>
+  <li><b>Integración:</b> organización completa = todo el colectivo; multigrado con 4+ = propio CTE; si menos, se integran para diálogo.</li>
+  <li><b>Comité Planeación y Evaluación:</b> dirección + docentes; coordina PEMC, sistematiza diagnóstico, vincula comunidad, comunica avances.</li>
+  <li><b>PEMC / Programa Mejora Continua:</b> expresión de voluntades del colectivo; estructura = Diagnóstico → Objetivos y metas → Acciones → Seguimiento y evaluación. Multianual, flexible, con visión a futuro.</li>
+  <li><b>Diagnóstico socioeducativo:</b> aprendizajes, formación integral, comunidad, infraestructura, padres, contexto social, con mirada territorial.</li>
+  </ul>`,
+  claves:["Acuerdo 05/04/24","13 sesiones = 5+8","Comité planeación y evaluación","PEMC: Dx-Obj-Acc-Seg","Multigrado 4+ = propio CTE"]},
+ {id:"curriculo", nombre:"Currículo: Campos, Ejes, PDA y Programas", icono:"🧩", color:"#6C3483",
+  resumen:`<ul>
+  <li><b>Plan de Estudio 2022 (Acuerdo 14/08/22):</b> preescolar, primaria y secundaria.</li>
+  <li><b>4 Campos formativos:</b> 1) Lenguajes 2) Saberes y pensamiento científico 3) Ética, naturaleza y sociedades 4) De lo humano y lo comunitario.</li>
+  <li><b>7 Ejes articuladores:</b> Inclusión · Interculturalidad crítica · Igualdad de género · Pensamiento crítico · Vida saludable · Artes y experiencias estéticas · Apropiación de culturas a través de lectura y escritura.</li>
+  <li><b>6 Fases:</b> F1 Inicial · F2 Preescolar · F3 1°-2° Primaria · F4 3°-4° · F5 5°-6° · F6 Secundaria.</li>
+  <li><b>Programa sintético:</b> nacional, SEP; contenidos + <b>PDA (Procesos de Desarrollo de Aprendizaje)</b> por fase y campo + ejes. Propuesta de abordaje a lo largo de fases.</li>
+  <li><b>Programa analítico:</b> lo construye el colectivo; contextualiza el sintético. <b>3 planos:</b> 1) Lectura de realidad / análisis contexto 2) Contextualización (plan anual) 3) Codiseño (adecuación). Documento sencillo, dinámico, se revisa en CTE cada ciclo.</li>
+  <li><b>Contextualización:</b> resignificar contenidos según necesidades formativas y territorio. Enfoque territorial: escuela-comunidad.</li>
+  </ul>`,
+  claves:["4 campos / 7 ejes / 6 fases","Sintético = nacional SEP","Analítico = 3 planos","PDA = Procesos Desarrollo Aprendizaje","Acuerdo 14/08/22"]},
+ {id:"principios", nombre:"Principios pedagógicos y Didáctica", icono:"🍎", color:"#B7950B",
+  resumen:`<ul>
+  <li><b>14 Principios pedagógicos</b> (condiciones para implementar currículo): poner al estudiante al centro; conocimientos previos; metacognición; acompañamiento; conocer intereses; motivación intrínseca; naturaleza social del conocimiento (trabajo colaborativo); aprendizaje situado; evaluación ligada a planeación (NO solo memoriza); modelar el aprendizaje; valor del aprendizaje informal; relación interdisciplinaria/transversal; cultura del aprendizaje; retroalimentación para autorregulación.</li>
+  <li><b>Aprendizaje situado:</b> aprender en circunstancias cercanas a la realidad (noticias, documentales, huerto, tour virtual). No exige salir del aula.</li>
+  <li><b>Motivación intrínseca:</b> auto-recompensa por aprender, no dulce/estrella externa.</li>
+  <li><b>Didáctica / Planeación didáctica:</b> define aprendizajes esperados; evaluación mide esos mismos aprendizajes. Secuencia didáctica con inicio-desarrollo-cierre.</li>
+  <li><b>ABP (Aprendizaje Basado en Proyectos):</b> integra 2+ materias, producto afín, problema real, trabajo colaborativo. Principios: protagonismo alumno, interdisciplina, producto público.</li>
+  <li><b>Estrategias:</b> lluvia ideas, debate, análisis casos, proyectos, aula invertida, aprendizaje entre pares.</li>
+  </ul>`,
+  claves:["Estudiante al centro + diagnóstico","Intrínseca > extrínseca","Situado = realidad simulada","Planeación define → evaluación mide","ABP = interdisciplinar + producto"]},
+ {id:"evaluacion", nombre:"Evaluación y Acreditación", icono:"📊", color:"#A93226",
+  resumen:`<ul>
+  <li><b>Evaluación NEM:</b> formativa, continua, integral (académica + socioemocional), centrada en proceso, no solo calificación.</li>
+  <li><b>Tipos por momento:</b> diagnóstica (inicio), formativa (durante), sumativa (cierre).</li>
+  <li><b>Tipos por agente:</b> autoevaluación, coevaluación, heteroevaluación.</li>
+  <li><b>Instrumentos:</b> observación, rúbrica, lista de cotejo, portafolio, proyectos, examen, escala estimativa.</li>
+  <li><b>Conceptos:</b> medición (asignar número) ≠ calificación (expresar juicio) ≠ acreditación (reconocer cumplimiento) ≠ certificación (documento oficial). Promoción = pasar grado/nivel; regularización = recuperar.</li>
+  <li><b>Retroalimentación:</b> clara, objetiva, constructiva; permite autorregulación. El docente acompaña, no solo califica.</li>
+  <li><b>Juicios:</b> se emiten con evidencias múltiples, considerando ritmo, contexto y progreso individual (inclusiva, no solo estándar).</li>
+  </ul>`,
+  claves:["Formativa > sumativa en NEM","Dx-Form-Sum / Auto-Co-Hetero","Rúbrica, portafolio, lista cotejo","Medir≠calificar≠acreditar≠certificar"]},
+ {id:"teorias", nombre:"Teorías pedagógicas", icono:"🧠", color:"#2E86C1",
+  resumen:`<ul>
+  <li><b>Piaget (constructivismo / desarrollo cognoscitivo):</b> el niño construye activamente. Etapas: sensoriomotora (0-2, permanencia objeto), preoperacional (2-7, símbolos, egocentrismo), operaciones concretas (7-11, lógica, conservación, seriación), operaciones formales (11+, abstracción).</li>
+  <li><b>Vygotsky (sociocultural):</b> aprendizaje precede al desarrollo; lenguaje = herramienta central; <b>ZDP</b> (lo que hace con ayuda hoy, solo mañana); andamiaje; el contexto social moldea cognición. Herramientas de la mente.</li>
+  <li><b>Freinet (pedagogía popular):</b> imprenta escolar, correspondencia, asamblea, texto libre, trabajo cooperativo; aprender haciendo y para la comunidad.</li>
+  <li><b>Decroly:</b> centros de interés, globalización (el niño percibe totalidades, no fragmentos).</li>
+  <li><b>Rousseau (Emilio):</b> educación natural, respetar ritmo del niño, aprender de la experiencia.</li>
+  <li><b>Aprendizaje entre pares / colaborativo:</b> avanzados apoyan a compañeros; debate e intercambio.</li>
+  </ul>`,
+  claves:["Piaget: 0-2, 2-7, 7-11, 11+","Vygotsky: ZDP + andamiaje + lenguaje","Freinet: imprenta/asamblea/texto libre","Decroly: centros interés","Rousseau: Emilio/natural"]},
+ {id:"inclusion", nombre:"Inclusión, Convivencia y Seguridad", icono:"🤝", color:"#117A65",
+  resumen:`<ul>
+  <li><b>Educación inclusiva:</b> equidad y no discriminación; ajustes razonables; DUA; enseñanza en lenguas indígenas; ambientes accesibles; evaluación que considera progreso individual.</li>
+  <li><b>BAP (Barreras para Aprendizaje y Participación):</b> no están en el alumno, están en contexto/métodos/actitudes. Identificar, prevenir y eliminar.</li>
+  <li><b>Aula diversificada:</b> responde a ritmos/estilos/intereses; ajusta contenidos, actividades, evaluación; múltiples estrategias (visual, auditivo, kinestésico).</li>
+  <li><b>Multigrado:</b> un docente, varios grados, común rural; requiere flexibilidad; fomenta autonomía y colaboración entre niveles.</li>
+  <li><b>Convivencia (Marco):</b> relaciones basadas en respeto, equidad, diálogo; resolución pacífica: negociación y mediación; derechos y deberes.</li>
+  <li><b>Acoso (Acuerdo 14/12/23):</b> conducta intencional, frecuente, con desigualdad de poder. Tipos: físico, verbal, socioemocional, ciberacoso. Actores: víctima, agresor, espectador.</li>
+  <li><b>Seguridad escolar:</b> prevención riesgos, plan emergencias (incendio, sismo, violencia), rutas evacuación, simulacros cada 6 meses, control accesos, botiquín/primeros auxilios, mochila segura con comité y acta.</li>
+  <li><b>Cultura de paz + identidad con México</b> como ejes transversales.</li>
+  </ul>`,
+  claves:["BAP están en el contexto","DUA + ajustes razonables","Acoso: intencional+frecuente+desigualdad","Simulacro cada 6 meses","Mediación y negociación"]}
+]
+};
+
+// Banco de reactivos estilo USICAMM (opción múltiple + V/F). answer = índice 0-3.
+window.USICAMM_Q = [
+/* ===== NEM ===== */
+{t:"nem",q:"La NEM coloca en el centro de la acción pública:",o:["El máximo logro de aprendizaje de NNAJ","La cobertura administrativa","La evaluación estandarizada","El control escolar"],a:0,e:"LGE Título Segundo: la NEM coloca al centro el máximo logro de aprendizaje de niñas, niños, adolescentes y jóvenes."},
+{t:"nem",q:"¿Cuál NO es un principio de la NEM?",o:["Fomento de la identidad con México","Competitividad individual y ranking","Promoción de la interculturalidad","Respeto por la naturaleza"],a:1,e:"Los 8 principios son identidad, responsabilidad ciudadana, honestidad, participación, dignidad, interculturalidad, paz y naturaleza. La competitividad no es principio."},
+{t:"nem",q:"La educación que imparta el Estado será:",o:["Democrática, nacional, humanista, inclusiva, intercultural, integral y de excelencia","Solo científica y tecnológica","Privada y confesional","Opcional y a distancia"],a:0,e:"Criterios del Art. 3° y LGE para la educación estatal."},
+{t:"nem",q:"En la NEM, la comunidad es:",o:["El núcleo integrador de los procesos de enseñanza y aprendizaje","Un invitado ocasional","Solo el edificio escolar","La autoridad federal"],a:0,e:"Propuesta curricular 2022: la comunidad como espacio social, cultural, político y productivo que integra el aprendizaje."},
+{t:"nem",q:"Fin de la educación según LGE/NEM:",o:["Desarrollo integral y permanente de los educandos con humanismo y derechos humanos","Memorización de contenidos","Selección de talentos","Cumplir horas frente a grupo"],a:0,e:"Desarrollo integral, dignidad humana, amor a la patria y enfoque de derechos."},
+{t:"nem",q:"La NEM promueve un aprendizaje:",o:["Significativo, inclusivo y con participación del estudiante","Repetitivo y memorístico","Solo individual","Basado en castigos"],a:0,e:"Enfoque en aprendizaje significativo, atención a diversidad y protagonismo del estudiante."},
+{t:"nem",q:"¿Qué fomenta la NEM respecto a la cultura?",o:["Pluriculturalidad y respeto a lenguas y culturas","Homogeneización cultural","Eliminar lenguas indígenas","Solo cultura extranjera"],a:0,e:"NEM: pluricultural, colaborativa; respeta diversidad lingüística y cultural."},
+{t:"nem",q:"El objetivo de equidad en la NEM implica:",o:["Eliminar barreras y dar mismas oportunidades","Dar lo mismo sin importar contexto","Evaluar a todos igual con un examen único","Separar por niveles"],a:0,e:"Equidad: eliminar barreras, adaptar a necesidades, no trato idéntico estandarizado."},
+{t:"nem",q:"Caso: maestra vincula el huerto escolar con matemáticas y ciencias. Aplica:",o:["Enfoque NEM: comunidad como núcleo y aprendizaje situado","Modelo tradicional","Educación bancaria","Conductismo puro"],a:0,e:"NEM + aprendizaje situado: aprender en la realidad y con la comunidad."},
+{t:"nem",q:"La formación docente en la NEM se caracteriza por:",o:["Capacitación constante y autonomía profesional","Capacitación única al ingreso","Obediencia sin reflexión","Solo cursos en línea pagados"],a:0,e:"NEM y CTE impulsan formación situada, aprendizaje entre pares y autonomía profesional."},
+/* ===== MARCO ===== */
+{t:"marco",q:"Según el Art. 3°, la educación básica comprende:",o:["Inicial, preescolar, primaria y secundaria","Solo primaria y secundaria","Preescolar a bachillerato","Primaria a universidad"],a:0,e:"Art. 37 LGE: inicial, preescolar, primaria y secundaria conforman la básica."},
+{t:"marco",q:"Son obligatorias:",o:["La educación básica y la media superior","Solo la primaria","Solo la secundaria","La superior en todos los casos"],a:0,e:"Básica y media superior obligatorias; superior lo será en términos de la fracción X."},
+{t:"marco",q:"La educación será:",o:["Universal, inclusiva, pública, gratuita y laica","Opcional, privada y religiosa","Solo para quien pueda pagarla","Voluntaria y confesional"],a:0,e:"Texto literal del Art. 3°."},
+{t:"marco",q:"La LGE tiene:",o:["11 Títulos, 181 artículos y 17 transitorios","10 Títulos y 100 artículos","5 Títulos y 50 artículos","20 Títulos y 300 artículos"],a:0,e:"Dato estructural de la LGE que suele preguntarse."},
+{t:"marco",q:"Edad mínima de ingreso a preescolar y primaria:",o:["3 años y 6 años cumplidos al 31 de diciembre","4 y 7 años","2 y 5 años","5 y 7 años"],a:0,e:"LGE Título Tercero: 3 años preescolar, 6 años primaria al 31 de dic."},
+{t:"marco",q:"El calendario escolar de básica debe tener:",o:["185 días mínimo y 200 máximo","100 a 120 días","150 fijos","Solo 200 exactos"],a:0,e:"Art. 4 lineamientos CTE y LGE: 185-200 días efectivos."},
+{t:"marco",q:"Corresponde a la Autoridad Federal:",o:["Planes y programas, calendario, libros de texto y normas de control escolar","Mantenimiento de planteles","Pagar luz y agua","Dar clases directamente"],a:0,e:"Federalismo educativo: lo nacional lo define la Federación."},
+{t:"marco",q:"Corresponde a los municipios:",o:["Mantenimiento de planteles y coadyuvar en servicios básicos","Definir planes nacionales","Autorizar universidades","Expedir certificados"],a:0,e:"Municipios: mantenimiento, luz/agua, convenios."},
+{t:"marco",q:"El financiamiento educativo anual no podrá ser menor a:",o:["8% del PIB (1% a superior e investigación)","2% del PIB","15% del PIB","No hay mínimo"],a:0,e:"Título Octavo LGE."},
+{t:"marco",q:"Los particulares que imparten educación deben:",o:["Obtener autorización, tener personal acreditado y otorgar becas a ≥5%","Cobrar lo que quieran sin reglas","Retener documentos por falta de pago","No usar libros de texto"],a:0,e:"Título Décimo Primero: autorización, personal e instalaciones adecuadas, 5% becas; prohibido retener documentos por colegiatura."},
+{t:"marco",q:"La educación inicial es:",o:["Un derecho de la niñez; el Estado concientiza sobre su importancia","Opcional sin valor","Solo guardería","No regulada"],a:0,e:"Art. 3°: la inicial es derecho de la niñez."},
+{t:"marco",q:"Prioridad del Estado en la prestación del servicio:",o:["Equidad y excelencia, con atención a mayor rezago","Solo zonas urbanas","Solo escuelas privadas","Solo resultados deportivos"],a:0,e:"Art. 3° y LGE: equidad y excelencia, prioridad a rezago."},
+/* ===== CTE ===== */
+{t:"cte",q:"El CTE se rige por los lineamientos del Acuerdo:",o:["05/04/24","14/08/22","14/12/23","01/01/20"],a:0,e:"Acuerdo 05/04/24: lineamientos CTE."},
+{t:"cte",q:"El CTE sesiona:",o:["13 días: 5 intensiva + 8 ordinaria","10 días corridos","Solo cuando hay puente","20 días"],a:0,e:"Art. 13: 5 intensiva previos al inicio + 8 ordinaria."},
+{t:"cte",q:"Sesiones extraordinarias del CTE:",o:["Hasta 10 adicionales por caso fortuito, fuerza mayor o emergencia nacional","Ilimitadas","Prohibidas","Solo 1"],a:0,e:"Art. 14."},
+{t:"cte",q:"En escuela de organización completa el CTE lo integra:",o:["La totalidad del colectivo docente","Solo el director","Solo 3 maestros","Padres de familia"],a:0,e:"Art. 9: todo el colectivo."},
+{t:"cte",q:"Escuelas multigrado con 4 o más docentes:",o:["Integran su propio CTE","No tienen CTE","Se quedan sin sesionar","Solo van a la supervisión"],a:0,e:"Con 4+ integran CTE; si son menos, se agrupan para diálogo."},
+{t:"cte",q:"El Comité de Planeación y Evaluación está conformado por:",o:["Personal directivo + maestras y maestros","Solo supervisor","Solo padres","Solo ATP"],a:0,e:"Art. 18."},
+{t:"cte",q:"Función del Comité de Planeación y Evaluación:",o:["Coordinar formulación y evaluación del PMC y sistematizar el diagnóstico","Calificar alumnos","Contratar personal","Vender libros"],a:0,e:"Art. 19: coordina PEMC/PMC, sistematiza info, vincula comunidad."},
+{t:"cte",q:"Estructura del PEMC:",o:["Diagnóstico → Objetivos y metas → Acciones → Seguimiento y evaluación","Solo lista de compras","Horario de clases","Calificaciones"],a:0,e:"Estructura oficial del Programa de Mejora Continua."},
+{t:"cte",q:"El diagnóstico socioeducativo valora:",o:["Aprendizajes, comunidad, infraestructura, padres y contexto social","Solo calificaciones","Solo asistencia del director","El color del edificio"],a:0,e:"Valoración integral con mirada territorial."},
+{t:"cte",q:"Si un docente labora en dos escuelas en el mismo turno, participa en el CTE:",o:["Donde tenga mayor carga horaria","En ninguna","En ambas el mismo día","Donde quiera un día sí y otro no"],a:0,e:"Art. 12."},
+{t:"cte",q:"Cada sesión ordinaria del CTE abarca:",o:["El total de horas de la jornada del nivel correspondiente","Una hora","Medio día siempre","Lo que quiera el director"],a:0,e:"Art. 16."},
+{t:"cte",q:"El supervisor en el CTE multigrado es:",o:["Responsable de instalar y propiciar condiciones","Un invitado sin funciones","Quien califica","Quien sanciona"],a:0,e:"Art. 10."},
+/* ===== CURRÍCULO ===== */
+{t:"curriculo",q:"Los 4 campos formativos del Plan 2022 son:",o:["Lenguajes; Saberes y pensamiento científico; Ética, naturaleza y sociedades; De lo humano y lo comunitario","Español, Matemáticas, Ciencias, Inglés","Arte, Deporte, Música, Danza","Historia, Geografía, Civismo, Física"],a:0,e:"Campos oficiales del Plan 2022."},
+{t:"curriculo",q:"¿Cuál SÍ es eje articulador?",o:["Igualdad de género","Competencia matemática aislada","Memorización","Caligrafía"],a:0,e:"Los 7 ejes incluyen igualdad de género."},
+{t:"curriculo",q:"¿Cuántos ejes articuladores son?",o:["7","3","5","10"],a:0,e:"Inclusión, interculturalidad crítica, igualdad de género, pensamiento crítico, vida saludable, artes, apropiación lectura/escritura."},
+{t:"curriculo",q:"Fase 3 corresponde a:",o:["1° y 2° de primaria","Preescolar","5° y 6°","Secundaria"],a:0,e:"F1 inicial, F2 preescolar, F3 1-2, F4 3-4, F5 5-6, F6 secundaria."},
+{t:"curriculo",q:"Fase 6 corresponde a:",o:["Secundaria","Inicial","1° primaria","Preescolar"],a:0,e:"F6 = secundaria."},
+{t:"curriculo",q:"El programa sintético es:",o:["Documento nacional de la SEP con contenidos y PDA por fase","El horario del grupo","La lista de asistencia","Un examen"],a:0,e:"Sintético = nacional, despliega contenidos + PDA + ejes."},
+{t:"curriculo",q:"PDA significa:",o:["Procesos de Desarrollo de Aprendizaje","Plan de Acción","Programa de Aula","Prueba Diagnóstica"],a:0,e:"PDA: progresiones de aprendizaje por fase."},
+{t:"curriculo",q:"El programa analítico lo elabora:",o:["El colectivo docente contextualizando el sintético","La SEP en solitario","Los padres solos","Una empresa privada"],a:0,e:"El colectivo resignifica según contexto."},
+{t:"curriculo",q:"Planos del programa analítico:",o:["Análisis del contexto; contextualización (plan anual); codiseño","Portada, índice y bibliografía","Inicio, nudo y desenlace","Diagnóstico médico"],a:0,e:"1) Lectura realidad 2) Formulación/contextualización 3) Codiseño."},
+{t:"curriculo",q:"El programa analítico es:",o:["Dinámico, anual y se revisa en CTE","Fijo para siempre","Solo de un grado aislado","Secreto"],a:0,e:"Se construye por ciclo anual, integra 4 campos, se revisa en CTE."},
+{t:"curriculo",q:"Contextualizar significa:",o:["Adaptar contenidos a necesidades formativas y territorio","Copiar tal cual el sintético","Eliminar contenidos difíciles","Cambiar calificaciones"],a:0,e:"Resignificación a cargo de docentes."},
+{t:"curriculo",q:"El Plan de Estudio de preescolar, primaria y secundaria se establece en el Acuerdo:",o:["14/08/22","05/04/24","14/12/23","10/06/19"],a:0,e:"Acuerdo 14/08/22."},
+/* ===== PRINCIPIOS ===== */
+{t:"principios",q:"Poner al estudiante en el centro implica:",o:["Diagnóstico de cómo aprenden y enseñanza significativa","Dictar siempre lo mismo","No planear","Dejarlos solos"],a:0,e:"Principio 1: agente activo, diagnóstico y potencial cognitivo."},
+{t:"principios",q:"La metacognición es:",o:["Razonar sobre el propio razonamiento y controlar el aprendizaje","Memorizar más rápido","Copiar bien","Dormir en clase"],a:0,e:"Conciencia y control sobre procesos de pensamiento."},
+{t:"principios",q:"Motivación intrínseca significa:",o:["Aprender por satisfacción propia, no por premio externo","Estudiar solo por dulces o estrellas","Obedecer por miedo","Competir por trofeos"],a:0,e:"Auto-recompensa vs incentivo externo."},
+{t:"principios",q:"El aprendizaje situado propone:",o:["Aprender en situaciones cercanas a la realidad","Solo aprender fuera del país","Encerrar el grupo","Evitar la realidad"],a:0,e:"Simular vida cotidiana: noticias, huerto, documentales."},
+{t:"principios",q:"La evaluación según los principios:",o:["Está ligada a la planeación y NO busca solo memorización","Es independiente de lo planeado","Solo mide memoria","Se improvisa"],a:0,e:"Planeación define aprendizajes; evaluación mide esos mismos."},
+{t:"principios",q:"El trabajo cooperativo permite:",o:["Debatir, intercambiar ideas y que avanzados apoyen a compañeros","Copiar en examen","Que uno haga todo","Evitar hablar"],a:0,e:"Naturaleza social del conocimiento."},
+{t:"principios",q:"Modelar el aprendizaje significa que el docente:",o:["Practica lo que pide: lee, escribe, investiga","Solo ordena sin ejemplo","No necesita leer","Evita el ejemplo"],a:0,e:"Los maestros son modelos de conducta."},
+{t:"principios",q:"El ABP trabaja de manera:",o:["Interdisciplinaria y transversal con producto afín","Aislada por materia sin conexión","Solo con dictado","Sin producto final"],a:0,e:"Fusiona 2+ materias en proyecto integral."},
+{t:"principios",q:"Aprendizaje formal vs informal:",o:["Formal tiene currículo preestablecido; informal lo elige la persona (cuándo/cómo)","Son idénticos","El informal no vale","El formal no sirve"],a:0,e:"Formal = currículo externo; informal = elección propia; juntos crean experiencia significativa."},
+{t:"principios",q:"Para activar conocimientos previos conviene:",o:["Preguntar, lluvia de ideas y conectar lo conocido con lo nuevo","Empezar de cero ignorando todo","Regañar por no saber","Saltar el tema"],a:0,e:"Fijar punto de partida y tender puentes."},
+/* ===== EVALUACIÓN ===== */
+{t:"evaluacion",q:"En la NEM la evaluación es prioritariamente:",o:["Formativa, continua e integral","Solo sumativa final","Punitiva","Únicamente numérica"],a:0,e:"Evaluación para mejorar durante el proceso, no solo calificar."},
+{t:"evaluacion",q:"Evaluación al inicio del proceso:",o:["Diagnóstica","Sumativa","Final","Certificativa"],a:0,e:"Dx=inicio, formativa=durante, sumativa=cierre."},
+{t:"evaluacion",q:"Coevaluación es:",o:["Evaluación entre pares","Autoevaluación","Solo del director","Examen externo"],a:0,e:"Auto=uno mismo, co=pares, hetero=docente a alumno."},
+{t:"evaluacion",q:"¿Cuál es instrumento de evaluación?",o:["Rúbrica","Pizarrón","Banca","Timbre"],a:0,e:"Rúbrica, lista de cotejo, portafolio, observación."},
+{t:"evaluacion",q:"El portafolio permite:",o:["Recopilar evidencias del progreso en el tiempo","Guardar lunch","Pasar lista","Decorar"],a:0,e:"Colección de trabajos que muestra avance."},
+{t:"evaluacion",q:"Acreditación es:",o:["Reconocer que se cumplieron los criterios requeridos","Poner un número sin criterio","Expedir el certificado oficial","Pasar lista"],a:0,e:"Acreditar=reconocer cumplimiento; certificar=documento oficial."},
+{t:"evaluacion",q:"Promoción y regularización:",o:["Promoción=avanzar de grado; regularización=recuperar aprendizajes","Son lo mismo","Ninguna existe","Son castigos"],a:0,e:"Conceptos de trayectoria escolar."},
+{t:"evaluacion",q:"Retroalimentación efectiva debe ser:",o:["Clara, objetiva y constructiva para autorregular","Vaga y burlona","Solo decir 'mal'","Inexistente"],a:0,e:"Brinda elementos para mejorar."},
+{t:"evaluacion",q:"Para emitir juicios evaluativos se requiere:",o:["Múltiples evidencias considerando ritmo y contexto","Una sola prueba sorpresa","La simpatía del alumno","El uniforme"],a:0,e:"Juicio integral, inclusivo, no estandarizado único."},
+{t:"evaluacion",q:"La evaluación integral valora además de lo académico:",o:["Aspectos socioemocionales y competencias para la vida","Solo ortografía","La estatura","La puntualidad de padres"],a:0,e:"NEM: formar ciudadanos críticos y participativos."},
+/* ===== TEORÍAS ===== */
+{t:"teorias",q:"Etapa preoperacional de Piaget:",o:["2 a 7 años: símbolos, egocentrismo, rigidez","0 a 2 años","7 a 11 años","11 en adelante"],a:0,e:"Preoperacional 2-7."},
+{t:"teorias",q:"Operaciones concretas (Piaget):",o:["7 a 11 años: lógica, conservación, seriación y clasificación","2 a 7 años","0 a 2","Adultez"],a:0,e:"Lógica aplicada a lo concreto."},
+{t:"teorias",q:"La ZDP es concepto de:",o:["Vygotsky","Piaget","Freinet","Rousseau"],a:0,e:"Zona de Desarrollo Próximo: lo que logra con ayuda hoy, solo mañana."},
+{t:"teorias",q:"Para Vygotsky el papel central lo tiene:",o:["El lenguaje y el contexto social","La genética aislada","El castigo","La memorización"],a:0,e:"Aprendizaje sociocultural; el lenguaje dirige el desarrollo."},
+{t:"teorias",q:"Andamiaje significa:",o:["Apoyo temporal que se retira cuando el alumno ya puede solo","Construir edificios","Dejar sin ayuda","Evaluar sin enseñar"],a:0,e:"Derivado de Vygotsky/Bruner."},
+{t:"teorias",q:"Técnica típica de Freinet:",o:["Imprenta escolar y texto libre","Examen memorístico","Castigo físico","Clase magistral única"],a:0,e:"Freinet: imprenta, correspondencia, asamblea, trabajo cooperativo."},
+{t:"teorias",q:"Decroly propone:",o:["Centros de interés y globalización","Conductismo estricto","Aulas sin niños","Solo tecnología"],a:0,e:"El niño percibe totalidades."},
+{t:"teorias",q:"Rousseau en el 'Emilio' defiende:",o:["Educación natural según ritmo del niño y experiencia","Educación rígida y autoritaria","Encierro","Exámenes diarios"],a:0,e:"Educación natural."},
+{t:"teorias",q:"Caso: alumno resuelve con ayuda de un compañero lo que solo no puede. Es:",o:["ZDP en acción","Fracaso","Trampa","Indisciplina"],a:0,e:"Aprendizaje entre pares dentro de la ZDP."},
+{t:"teorias",q:"Piaget sostiene que el niño es:",o:["Constructor activo que interactúa con el ambiente","Receptor pasivo","Adulto pequeño","Hoja en blanco sin estructura"],a:0,e:"Constructivismo: pequeños científicos."},
+/* ===== INCLUSIÓN ===== */
+{t:"inclusion",q:"Las BAP son:",o:["Barreras para el Aprendizaje y la Participación, están en el contexto","Problemas del alumno que no se pueden mover","Calificaciones bajas","Faltas de asistencia"],a:0,e:"BAP: métodos, actitudes, organización; se identifican y eliminan."},
+{t:"inclusion",q:"Ajustes razonables y DUA sirven para:",o:["Eliminar barreras y dar acceso a todos","Facilitar solo a unos","Bajar el nivel general","Excluir"],a:0,e:"Diseño Universal y ajustes según necesidad."},
+{t:"inclusion",q:"El aula diversificada:",o:["Ajusta contenidos, actividades y evaluación a ritmos y estilos","Da lo mismo a todos igual","Separa por capacidad en salones distintos","Elimina la evaluación"],a:0,e:"Responde a diversidad con múltiples estrategias."},
+{t:"inclusion",q:"Escuela multigrado es:",o:["Un docente atiende varios grados, común en zona rural","Una escuela con muchos edificios","Solo secundaria","Escuela privada"],a:0,e:"Requiere flexibilidad; fomenta autonomía y colaboración."},
+{t:"inclusion",q:"El acoso escolar (Ac. 14/12/23) se define como conducta:",o:["Intencional, frecuente y con desigualdad de poder","Accidental y aislada","Solo física grave","Inventada"],a:0,e:"Con objeto de someter, explotar y dañar."},
+{t:"inclusion",q:"Tipo de acoso con mensajes, rumores e imágenes sin consentimiento:",o:["Ciberacoso","Acoso físico","No es acoso","Juego"],a:0,e:"Publicación/envío de mensajes, amenazas, difundir rumores."},
+{t:"inclusion",q:"En un conflicto, la mediación es:",o:["Proceso pacífico con persona mediadora neutral que facilita acuerdos","Imponer castigo","Ignorar el problema","Expulsar de inmediato"],a:0,e:"Comunicación, respeto y acuerdos."},
+{t:"inclusion",q:"Ante emergencia en la escuela se debe:",o:["Mantener calma, proteger NNA, llamar al 911 y seguir rutas","Correr gritando","Abrir puertas a desconocidos","Grabar sin ayudar"],a:0,e:"Protocolos: calma, aula segura, verificar lista, no asomarse."},
+{t:"inclusion",q:"Los simulacros deben realizarse:",o:["Cada seis meses para diversas situaciones","Nunca","Cada 5 años","Solo si hay sismo real"],a:0,e:"Manual de seguridad escolar."},
+{t:"inclusion",q:"La convivencia escolar se basa en:",o:["Respeto, equidad, diálogo e inclusión","Competencia y exclusión","Miedo","Indiferencia"],a:0,e:"Marco para la Convivencia: dignidad, no discriminación, paz."},
+{t:"inclusion",q:"Participación social en educación implica:",o:["Colaboración organizada de padres, docentes y comunidad","Solo pagar cuotas","No opinar","Dejar todo al director"],a:0,e:"Consejos de participación, transparencia y rendición de cuentas."},
+{t:"inclusion",q:"Caso: alumna con discapacidad auditiva; la maestra usa LSM y apoyos visuales. Aplica:",o:["Educación inclusiva y ajustes razonables","Exclusión","Segregación","Caridad"],a:0,e:"Braille, LSM, atención a discapacidad y aptitudes sobresalientes (LGE)."}
+];
+
+// Pares para memorama + flashcards
+window.USICAMM_MEMO = [
+{t:"Ejes articuladores",d:"7: Inclusión, Interculturalidad crítica, Igualdad de género, Pensamiento crítico, Vida saludable, Artes, Lectura y escritura"},
+{t:"Programa sintético",d:"Nacional SEP: contenidos + PDA por fase y campo"},
+{t:"Programa analítico",d:"Del colectivo: 3 planos (contexto, plan anual, codiseño)"},
+{t:"Campos formativos",d:"4: Lenguajes, Saberes y pensamiento científico, Ética-naturaleza-sociedades, Humano-comunitario"},
+{t:"Fases",d:"6: F1 Inicial, F2 Preescolar, F3 1°-2°, F4 3°-4°, F5 5°-6°, F6 Secundaria"},
+{t:"Art. 3°",d:"Educación universal, inclusiva, pública, gratuita y laica"},
+{t:"LGE",d:"11 Títulos, 181 artículos, 17 transitorios"},
+{t:"CTE",d:"13 sesiones: 5 intensiva + 8 ordinaria (Ac. 05/04/24)"},
+{t:"PEMC",d:"Diagnóstico → Objetivos → Acciones → Seguimiento"},
+{t:"NEM",d:"Formación integral NNAJ: excelencia, inclusivo, pluricultural"},
+{t:"PDA",d:"Procesos de Desarrollo de Aprendizaje"},
+{t:"ZDP",d:"Vygotsky: lo que hace con ayuda hoy, solo mañana"},
+{t:"Piaget",d:"Sensoriomotora, Preoperacional, Concretas, Formales"},
+{t:"Freinet",d:"Imprenta, texto libre, asamblea, cooperación"},
+{t:"BAP",d:"Barreras en el contexto, no en el alumno"},
+{t:"Evaluación NEM",d:"Formativa, continua, integral y con retroalimentación"},
+{t:"Acoso escolar",d:"Intencional + frecuente + desigualdad de poder"},
+{t:"Simulacro",d:"Cada 6 meses para diversas situaciones"},
+{t:"Calendario",d:"185 días mínimo – 200 máximo"},
+{t:"8% PIB",d:"Financiamiento mínimo educativo (1% superior)"}
+];
+window.USICAMM_FLASH = [
+{f:"Menciona los 8 principios de la NEM",b:"1 Identidad con México 2 Responsabilidad ciudadana 3 Honestidad 4 Participación transformación 5 Dignidad humana 6 Interculturalidad 7 Cultura de paz 8 Naturaleza/medio ambiente",t:"nem"},
+{f:"¿Qué conforma la educación básica?",b:"Inicial + preescolar + primaria + secundaria (Art. 37 LGE)",t:"marco"},
+{f:"Características de la educación (Art. 3°)",b:"Obligatoria, universal, inclusiva, pública, gratuita y laica",t:"marco"},
+{f:"Propósitos del CTE (menciona 4)",b:"Proyecto educativo, interés superior NNA, formación docente, deliberar currículo, contextualizar, mejora continua, analizar logros, abordar temas necesarios",t:"cte"},
+{f:"Sesiones CTE",b:"13 días: 5 intensiva + 8 ordinaria; extra hasta 10",t:"cte"},
+{f:"4 campos formativos",b:"Lenguajes; Saberes y pensamiento científico; Ética, naturaleza y sociedades; De lo humano y lo comunitario",t:"curriculo"},
+{f:"7 ejes articuladores",b:"Inclusión, Interculturalidad crítica, Igualdad de género, Pensamiento crítico, Vida saludable, Artes, Apropiación lectura-escritura",t:"curriculo"},
+{f:"Diferencia sintético / analítico",b:"Sintético = nacional SEP. Analítico = contextualiza el colectivo en 3 planos",t:"curriculo"},
+{f:"3 planos del programa analítico",b:"1 Lectura de realidad 2 Contextualización/plan anual 3 Codiseño",t:"curriculo"},
+{f:"Motivación intrínseca vs extrínseca",b:"Intrínseca = satisfacción de aprender. Extrínseca = premio externo (dulce, estrella)",t:"principios"},
+{f:"¿Qué es aprendizaje situado?",b:"Aprender en situaciones reales o simuladas (noticia, huerto, documental)",t:"principios"},
+{f:"Tipos de evaluación por momento",b:"Diagnóstica (inicio), Formativa (durante), Sumativa (cierre)",t:"evaluacion"},
+{f:"Tipos por agente",b:"Autoevaluación, Coevaluación, Heteroevaluación",t:"evaluacion"},
+{f:"Instrumentos de evaluación (3)",b:"Rúbrica, lista de cotejo, portafolio, observación, proyectos",t:"evaluacion"},
+{f:"Etapas de Piaget con edades",b:"0-2 sensoriomotora, 2-7 preoperacional, 7-11 concretas, 11+ formales",t:"teorias"},
+{f:"ZDP y andamiaje",b:"Vygotsky: distancia entre lo que hace solo y con ayuda; apoyo temporal que se retira",t:"teorias"},
+{f:"Freinet: 3 técnicas",b:"Imprenta escolar, texto libre, asamblea / correspondencia",t:"teorias"},
+{f:"¿Qué son las BAP?",b:"Barreras para el Aprendizaje y la Participación: están en contexto, métodos y actitudes",t:"inclusion"},
+{f:"Definición de acoso escolar",b:"Conducta intencional, frecuente, con desigualdad de poder para someter/dañar",t:"inclusion"},
+{f:"Protocolo emergencia: pasos",b:"Calma, proteger en aula, verificar lista, no asomarse, llamar 911, zonas seguras",t:"inclusion"}
+];
+
+/* Guía interactiva USICAMM — lógica de la app (QA: arranque blindado, sin alert bloqueante, XSS escapado) */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={
+  get(k,d){try{const v=localStorage.getItem("usicamm_"+k);return v?JSON.parse(v):d}catch{return d}},
+  set(k,v){try{localStorage.setItem("usicamm_"+k,JSON.stringify(v));return true}catch(e){toast("⚠️ No se pudo guardar (almacenamiento lleno o bloqueado).");return false}}
+};
+function toast(msg){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t);}t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
+let state={tab:"guia",selTemas:new Set(),num:20,mezclar:true,examen:[],idx:0,resp:[],inicio:0,timerId:null,rest:0,finished:false,flashFiltro:null,flashIdx:0,flashLado:0,flashLista:[],memo:{cartas:[],abiertas:[],aciertos:0,mov:0,ini:Date.now(),total:0,gameId:0,tick:null},rapido:{lista:[],i:0,ok:0,mal:0,seg:60,id:null},editQ:-1,editF:-1};
+
+function temasChecklist(ctn, sel){ctn.innerHTML=window.USICAMM_DATA.temas.map(t=>`<button type="button" class="chip ${sel.has(t.id)?"on":""}" data-t="${t.id}">${t.icono} ${esc(t.nombre)}</button>`).join("");
+ctn.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const id=c.dataset.t;sel.has(id)?sel.delete(id):sel.add(id);c.classList.toggle("on");updateExCount();});}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function baseFiltrada(){let b=window.USICAMM_Q.filter(q=>state.selTemas.has(q.t));if(store.get("inclCustom",true)){b=b.concat(store.get("customs",[]).filter(q=>state.selTemas.has(q.t)));}return b;}
+function updateExCount(){const n=baseFiltrada().length;const el=$("#exCount");if(el)el.textContent=n?`Se usarán ${Math.min(state.num,n)} de ${n} reactivos disponibles.`:"Sin reactivos para los temas elegidos.";}
+
+function renderGuia(){
+ const t=window.USICAMM_DATA.temas;
+ $("#guiaTemas").innerHTML=t.map(x=>`<button type="button" class="tema" style="background:${x.color}" data-id="${x.id}"><b>${x.icono} ${esc(x.nombre)}</b><small>Ver resumen + claves + practicar</small></button>`).join("");
+ $$("#guiaTemas .tema").forEach(b=>b.onclick=()=>{openTema(b.dataset.id);});
+ $("#customCount").textContent=store.get("customs",[]).length;
+}
+function openTema(id){
+ const x=window.USICAMM_DATA.temas.find(t=>t.id===id);if(!x)return;
+ const nQ=window.USICAMM_Q.filter(q=>q.t===id).length;
+ $("#temaDetalle").innerHTML=`<h2>${x.icono} ${esc(x.nombre)}</h2><div class="meta"><span>📝 ${nQ} reactivos</span><span>🃏 incluido en memorama</span></div>${x.resumen}<h3>🔑 Claves para memorizar</h3><div class="chips">${x.claves.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div><div class="row no-print"><button type="button" class="btn" id="btnPracticar">Practicar este tema (${nQ})</button><button type="button" class="btn sec" id="btnFlashTema">Ver flashcards</button></div>`;
+ $("#btnPracticar").onclick=()=>practicarTema(id);
+ $("#btnFlashTema").onclick=()=>flashTema(id);
+ $("#temaDetalle").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function practicarTema(id){
+ state.selTemas=new Set([id]);
+ state.num=Math.min(20,window.USICAMM_Q.filter(q=>q.t===id).length)||10;
+ const sel=$("#exNum"),n=String(state.num);
+ if(![...sel.options].some(o=>o.value===n)){const o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o);}
+ sel.value=n;
+ buildExamenUI();iniciarExamen();switchTab("examen");
+}
+window.practicarTema=practicarTema;
+function flashTema(id){state.flashFiltro=id;state.flashIdx=0;state.flashLado=0;renderFlash();switchTab("flash");}
+window.flashTema=flashTema;
+
+/* ===== EXAMEN ===== */
+function buildExamenUI(){
+ temasChecklist($("#exTemas"),state.selTemas);
+ $("#inclCustom").checked=store.get("inclCustom",true);
+ $("#customCount2").textContent=store.get("customs",[]).length;
+ updateExCount();
+}
+function iniciarExamen(){
+ let base=baseFiltrada();
+ if(!base.length){toast("Selecciona al menos un tema con reactivos.");return}
+ if(state.mezclar)base=shuffle(base);
+ base=base.slice(0,Math.min(state.num,base.length)).map(q=>({...q,opts:state.mezclar?shuffle(q.o.map((t,i)=>({t,ok:i===q.a}))):q.o.map((t,i)=>({t,ok:i===q.a}))}));
+ state.examen=base;state.idx=0;state.resp=Array(base.length).fill(null);state.inicio=Date.now();state.finished=false;
+ clearInterval(state.timerId);state.timerId=null;
+ const mins=parseInt($("#exTiempo").value||"0",10)||0;
+ state.rest=mins*60;
+ if(mins>0){state.timerId=setInterval(()=>{state.rest--;const el=$("#exTimer");if(el)el.textContent=fmt(state.rest);if(state.rest<=0){clearInterval(state.timerId);state.timerId=null;terminarExamen();}},1000);$("#exTimer").textContent=fmt(state.rest);}else{$("#exTimer").textContent="⏱ sin límite";}
+ renderPregunta();renderProg();
+ $("#exResultado").innerHTML="";
+ const q=$("#exQ");if(q)q.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function renderProg(){const n=state.resp.filter(x=>x!==null).length;$("#exProg").innerHTML=`Pregunta ${state.idx+1} de ${state.examen.length} · Respondidas: ${n}`;$("#exBar").firstElementChild.style.width=(100*(state.idx)/state.examen.length)+"%"}
+function renderPregunta(){
+ const q=state.examen[state.idx];if(!q){$("#exQ").innerHTML="<p>Configura y pulsa Iniciar.</p>";return}
+ const tn=window.USICAMM_DATA.temas.find(t=>t.id===q.t)?.nombre||q.t;
+ const ya=state.resp[state.idx]!==null;
+ $("#exQ").innerHTML=`<div class="q"><div class="meta"><span>${esc(tn)}</span><span>Reactivo ${state.idx+1}/${state.examen.length}</span></div><h3>${esc(q.q)}</h3>${q.opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}" ${ya?"disabled":""}>${"ABCD"[i]}. ${esc(o.t)}</button>`).join("")}<div id="exExpl"></div><div class="row" style="margin-top:10px"><button type="button" class="btn sec" id="btnPrev" ${state.idx===0?"disabled":""}>← Anterior</button><button type="button" class="btn sec" id="btnNext">${state.idx===state.examen.length-1?"Revisar →":"Siguiente →"}</button></div></div>`;
+ if(ya)mostrarExpl(q,state.resp[state.idx],false);
+ $$("#exQ .opt").forEach(b=>b.onclick=()=>{
+   if(state.resp[state.idx]!==null)return;
+   const i=+b.dataset.i;state.resp[state.idx]=i;
+   $$("#exQ .opt").forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add("ok");});
+   if(!q.opts[i].ok)b.classList.add("bad");
+   mostrarExpl(q,i,true);
+   renderProg();
+ });
+ $("#btnPrev").onclick=()=>{if(state.idx>0){state.idx--;renderPregunta();renderProg();}};
+ $("#btnNext").onclick=()=>{if(state.finished)return;if(state.idx<state.examen.length-1){state.idx++;renderPregunta();renderProg();}else{terminarExamen();}};
+ renderProg();
+}
+function mostrarExpl(q,i,anim){
+ const ok=q.opts[i].ok;
+ $("#exExpl").innerHTML=`<div class="expl"><b>${ok?"✅ Correcto":"❌ Incorrecto"}</b> — ${esc(q.e||"Sin explicación.")}</div>`;
+}
+function terminarExamen(){
+ if(state.finished)return; state.finished=true;
+ clearInterval(state.timerId);state.timerId=null;
+ if(!state.examen.length)return;
+ let ok=0;state.examen.forEach((q,i)=>{const r=state.resp[i];if(r!==null&&q.opts[r].ok)ok++;});
+ const total=state.examen.length, pct=Math.round(100*ok/total);
+ const mins=((Date.now()-state.inicio)/60000).toFixed(1);
+ let msg=pct>=90?"🏆 ¡Excelente, nivel plaza!":pct>=70?"💪 Bien, casi listo":"📚 Sigue repasando la guía";
+ const h=store.get("hist",[]);h.push({f:new Date().toISOString().slice(0,16).replace("T"," "),ok,total,pct});store.set("hist",h.slice(-20));
+ const best=store.get("best",0);if(pct>best)store.set("best",pct);
+ $("#exBar").firstElementChild.style.width="100%";
+ renderProg();
+ $("#exResultado").innerHTML=`<div class="q"><h3>${msg}</h3><div class="kpi"><div><b>${ok}/${total}</b>aciertos</div><div><b>${pct}%</b>calificación</div><div><b>${mins} min</b>tiempo</div><div><b>${store.get("best",pct)}%</b>tu récord</div></div><div class="row"><button type="button" class="btn" id="btnVerRev">Ver revisión completa</button><button type="button" class="btn sec" id="btnReintentar">Reintentar</button><button type="button" class="btn sec" id="btnImprimir">🖨 Imprimir / PDF</button></div><div id="rev"></div></div>`;
+ $("#btnVerRev").onclick=verRevision;
+ $("#btnReintentar").onclick=iniciarExamen;
+ $("#btnImprimir").onclick=()=>window.print();
+ $("#exResultado").scrollIntoView({behavior:"smooth",block:"start"});
+ renderHist();
+}
+function verRevision(){const d=$("#rev");if(!d)return;d.innerHTML=state.examen.map((q,i)=>{const r=state.resp[i];const bien=r!==null&&q.opts[r].ok;return `<div class="q"><h3>${i+1}. ${esc(q.q)} ${bien?"✅":"❌"}</h3><div style="font-size:14px">Tu respuesta: <b>${r===null?"— sin responder —":esc(q.opts[r].t)}</b><br>Correcta: <b>${esc(q.opts.find(o=>o.ok).t)}</b><div class="expl">${esc(q.e||"")}</div></div></div>`}).join("");d.scrollIntoView({behavior:"smooth"});}
+window.verRevision=verRevision;
+window.imprimirExamen=()=>window.print();
+function renderHist(){const h=store.get("hist",[]);$("#exHist").innerHTML=h.length?h.slice().reverse().map(x=>`<span class="chip">${esc(x.f)} · ${x.ok}/${x.total} (${x.pct}%)</span>`).join(""):"Sin intentos aún. ¡Haz tu primer simulacro!";}
+
+/* ===== FLASHCARDS ===== */
+function renderFlash(){
+ let lista=window.USICAMM_FLASH.filter(f=>!state.flashFiltro||f.t===state.flashFiltro);
+ const customs=store.get("customFlash",[]);
+ if(!state.flashFiltro)lista=lista.concat(customs.map(c=>({f:c.f,b:c.b,t:"mía"})));
+ if(!lista.length){$("#flashBox").innerHTML="<p>No hay tarjetas.</p>";return}
+ state.flashLista=lista;state.flashIdx=Math.min(Math.max(0,state.flashIdx),lista.length-1);
+ const c=lista[state.flashIdx];
+ $("#flashBox").innerHTML=`<div class="meta"><span>Tarjeta ${state.flashIdx+1}/${lista.length}</span><span>${esc(c.t||"")}</span></div><div class="flash"><div class="fcard" id="fcard" tabindex="0" role="button" aria-label="Tarjeta: pulsa para voltear"><div>${state.flashLado===0?"❓ "+esc(c.f):"💡 "+esc(c.b)}</div><small style="display:block;margin-top:10px;color:#888">(toca o pulsa Enter para voltear)</small></div></div><div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn sec" id="fPrev">←</button><button type="button" class="btn" id="fYa">La sabía ✓</button><button type="button" class="btn sec" id="fNo">Aún no</button><button type="button" class="btn sec" id="fNext">→</button></div>`;
+ const flip=()=>{state.flashLado=1-state.flashLado;renderFlash();$("#fcard")?.focus();};
+ $("#fcard").onclick=flip;
+ $("#fcard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}};
+ $("#fPrev").onclick=()=>{state.flashIdx=(state.flashIdx-1+lista.length)%lista.length;state.flashLado=0;renderFlash();};
+ $("#fNext").onclick=()=>sigFlash();
+ $("#fYa").onclick=()=>sigFlash();
+ $("#fNo").onclick=()=>{state.flashLado=1;renderFlash();};
+ const sel=$("#flashFiltro");
+ if(sel&&!sel.options.length){sel.innerHTML=`<option value="">Todos los temas + mías</option>`+window.USICAMM_DATA.temas.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join("");}
+ if(sel)sel.value=state.flashFiltro||"";
+}
+function sigFlash(){const n=state.flashLista.length||1;state.flashIdx=(state.flashIdx+1)%n;state.flashLado=0;renderFlash();}
+
+/* ===== MEMORAMA ===== */
+function iniciarMemo(n){
+ const gid=++state.memo.gameId;
+ clearInterval(state.memo.tick);
+ let pares=shuffle(window.USICAMM_MEMO).slice(0,Math.min(n,window.USICAMM_MEMO.length));
+ let cartas=[];pares.forEach((p,i)=>{cartas.push({k:i,txt:p.t,sub:"término"});cartas.push({k:i,txt:p.d,sub:"definición"});});
+ cartas=shuffle(cartas);
+ state.memo={cartas,abiertas:[],aciertos:0,mov:0,ini:Date.now(),total:pares.length,gameId:gid,tick:null};
+ $("#memoGrid").className="memo "+(n<=6?"g6":n<=9?"g9":"g12");
+ renderMemo();
+ state.memo.tick=setInterval(()=>{if(state.memo.gameId!==gid){clearInterval(state.memo.tick);return}const el=$("#memoInfo");if(el&&state.tab==="memo")el.innerHTML=memoStatus();},1000);
+}
+function memoStatus(){const m=state.memo;return `Aciertos: <b>${m.aciertos}/${m.total}</b> · Movimientos: <b>${m.mov}</b> · Tiempo: <b>${Math.floor((Date.now()-m.ini)/1000)}s</b> · Récord (${m.total}p): <b>${store.get("memoBest_"+m.total,"—")}s</b>`;}
+function renderMemo(){
+ const m=state.memo;if(!m.cartas.length)return;
+ const gid=m.gameId;
+ $("#memoGrid").innerHTML=m.cartas.map((c,i)=>{const ab=m.abiertas.includes(i),done=c.done;return `<div class="mcard ${ab||done?"volteada":""} ${done?"acierto":""}" data-i="${i}" role="button" tabindex="0" aria-label="Carta ${i+1}">${ab||done?`<div>${esc(c.txt)}<br><small>${esc(c.sub)}</small></div>`:"❓"}</div>`}).join("");
+ $("#memoInfo").innerHTML=memoStatus();
+ $$("#memoGrid .mcard").forEach(el=>{
+   const jugar=()=>{
+     if(state.memo.gameId!==gid)return;
+     const mm=state.memo,i=+el.dataset.i,c=mm.cartas[i];
+     if(!c||c.done||mm.abiertas.includes(i)||mm.abiertas.length>=2)return;
+     mm.abiertas.push(i);renderMemo();
+     if(mm.abiertas.length===2){mm.mov++;const[a,b]=mm.abiertas;
+       if(mm.cartas[a].k===mm.cartas[b].k){setTimeout(()=>{if(state.memo.gameId!==gid)return;mm.cartas[a].done=mm.cartas[b].done=true;mm.aciertos++;mm.abiertas=[];renderMemo();if(mm.aciertos===mm.total){clearInterval(mm.tick);const s=Math.floor((Date.now()-mm.ini)/1000);$("#memoInfo").innerHTML+=` <b>🎉 ¡Completado en ${s}s y ${mm.mov} movimientos!</b>`;const k="memoBest_"+mm.total,r=store.get(k,null);if(r===null||s<r)store.set(k,s);}},500);}
+       else setTimeout(()=>{if(state.memo.gameId!==gid)return;mm.abiertas=[];renderMemo();},700);
+     }
+   };
+   el.onclick=jugar;
+   el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();jugar();}};
+ });
+}
+
+/* ===== RÁPIDO V/F ===== */
+function iniciarRapido(){
+ clearInterval(state.rapido.id);
+ const base=shuffle(window.USICAMM_Q).slice(0,30);
+ state.rapido={lista:base,i:0,ok:0,mal:0,seg:60,id:null};
+ state.rapido.id=setInterval(()=>{state.rapido.seg--;const t=$("#rapTimer");if(t)t.textContent="⏱ "+state.rapido.seg+"s";if(state.rapido.seg<=0){clearInterval(state.rapido.id);state.rapido.id=null;$("#rapQ").innerHTML=`<h3>⏰ Tiempo. Aciertos: ${state.rapido.ok} · Fallos: ${state.rapido.mal}</h3><button type="button" class="btn" id="btnRapOtro">Jugar otra vez</button>`;const b=$("#btnRapOtro");if(b)b.onclick=iniciarRapido;}},1000);
+ $("#rapTimer").textContent="⏱ 60s";renderRapido();
+}
+window.iniciarRapido=iniciarRapido;
+function renderRapido(){
+ const r=state.rapido,q=r.lista[r.i];
+ if(!q){clearInterval(r.id);r.id=null;$("#rapQ").innerHTML=`<h3>🎉 Fin. Aciertos: ${r.ok}</h3><button type="button" class="btn" id="btnRapOtro2">Otra vez</button>`;$("#btnRapOtro2").onclick=iniciarRapido;return}
+ const mostrarCorrecta=Math.random()<0.5;
+ const normOpts=q.opts||q.o.map((t,i)=>({t,ok:i===q.a}));
+ const dis=normOpts.filter(o=>!o.ok);
+ const textoOpcion=mostrarCorrecta?normOpts.find(o=>o.ok).t:(dis.length?shuffle(dis)[0].t:normOpts[0].t);
+ const esVerdadero=mostrarCorrecta;
+ $("#rapQ").innerHTML=`<div class="q"><div class="meta"><span>${r.i+1}/${r.lista.length}</span><span>✅${r.ok} ❌${r.mal}</span></div><h3>${esc(q.q)}</h3><p style="font-size:16px;background:#f4f1e6;padding:10px;border-radius:8px">“${esc(textoOpcion)}”</p><div class="row"><button type="button" class="btn green" id="rV">✓ Verdadero</button><button type="button" class="btn" id="rF">✗ Falso</button></div></div>`;
+ $("#rV").onclick=()=>respRap(true,esVerdadero);$("#rF").onclick=()=>respRap(false,esVerdadero);
+}
+function respRap(dijoV,esV){const r=state.rapido;if(dijoV===esV)r.ok++;else r.mal++;r.i++;if(r.i>=r.lista.length){clearInterval(r.id);r.id=null;$("#rapQ").innerHTML=`<h3>🎉 Fin. ✅ ${r.ok} · ❌ ${r.mal}</h3><button type="button" class="btn" id="btnRapOtro3">Otra vez</button>`;$("#btnRapOtro3").onclick=iniciarRapido;return}renderRapido();}
+
+/* ===== CREAR (manipular) ===== */
+function guardarCustom(){
+ const t=$("#cTema").value,q=$("#cQ").value.trim(),o=[$("#cO0").value.trim(),$("#cO1").value.trim(),$("#cO2").value.trim(),$("#cO3").value.trim()],a=+$("#cA").value,e=$("#cE").value.trim();
+ if(!q||o.some(x=>!x)){toast("Completa pregunta y las 4 opciones.");return}
+ if(q.length>500||o.some(x=>x.length>300)){toast("Texto demasiado largo (máx 500/300).");return}
+ const arr=store.get("customs",[]);
+ if(state.editQ>=0&&state.editQ<arr.length){arr[state.editQ]={t,q,o,a,e};state.editQ=-1;$("#btnGuardarQ").textContent="Guardar reactivo";}
+ else arr.push({t,q,o,a,e});
+ if(!store.set("customs",arr))return;
+ $("#cQ").value="";["cO0","cO1","cO2","cO3"].forEach(id=>$("#"+id).value="");$("#cE").value="";
+ renderCustoms();buildExamenUI();toast("✅ Reactivo guardado.");
+}
+window.guardarCustom=guardarCustom;
+function renderCustoms(){
+ const arr=store.get("customs",[]);
+ const tn=id=>window.USICAMM_DATA.temas.find(t=>t.id===id)?.nombre||id;
+ $("#misList").innerHTML=arr.length?arr.map((q,i)=>`<div class="q"><b>${i+1}. [${esc(tn(q.t))}] ${esc(q.q)}</b><br><small>✔ ${esc(q.o[q.a])}</small> <button type="button" class="chip" data-ed="${i}">Editar</button> <button type="button" class="chip" data-del="${i}">Eliminar</button></div>`).join(""):"Aún no has creado reactivos.";
+ $$("#misList [data-del]").forEach(b=>b.onclick=()=>borrarCustom(+b.dataset.del));
+ $$("#misList [data-ed]").forEach(b=>b.onclick=()=>editarCustom(+b.dataset.ed));
+ const fl=store.get("customFlash",[]);
+ $("#misFlash").innerHTML=fl.length?fl.map((c,i)=>`<div class="q"><b>${esc(c.f)}</b> → ${esc(c.b)} <button type="button" class="chip" data-fdel="${i}">Eliminar</button></div>`).join(""):"Sin tarjetas propias.";
+ $$("#misFlash [data-fdel]").forEach(b=>b.onclick=()=>borrarFlash(+b.dataset.fdel));
+}
+function editarCustom(i){const a=store.get("customs",[])[i];if(!a)return;$("#cTema").value=a.t;$("#cQ").value=a.q;["cO0","cO1","cO2","cO3"].forEach((id,j)=>$("#"+id).value=a.o[j]);$("#cA").value=String(a.a);$("#cE").value=a.e||"";state.editQ=i;$("#btnGuardarQ").textContent="Actualizar reactivo";$("#cQ").focus();toast("Editando reactivo "+(i+1)+" — guarda para aplicar.");}
+window.borrarCustom=i=>{const a=store.get("customs",[]);a.splice(i,1);store.set("customs",a);if(state.editQ===i){state.editQ=-1;$("#btnGuardarQ").textContent="Guardar reactivo";}renderCustoms();buildExamenUI();};
+window.borrarFlash=i=>{const a=store.get("customFlash",[]);a.splice(i,1);store.set("customFlash",a);renderCustoms();};
+function guardarFlash(){const f=$("#fF").value.trim(),b=$("#fB").value.trim();if(!f||!b){toast("Completa frente y reverso.");return}if(f.length>300||b.length>500){toast("Texto demasiado largo.");return}const a=store.get("customFlash",[]);a.push({f,b});if(!store.set("customFlash",a))return;$("#fF").value="";$("#fB").value="";renderCustoms();toast("✅ Tarjeta guardada.");}
+window.guardarFlash=guardarFlash;
+
+/* tabs */
+const TABS=["guia","examen","flash","memo","rapido","crear"];
+function switchTab(id){
+ if(!TABS.includes(id))id="guia";
+ if(state.tab==="rapido"&&id!=="rapido"&&state.rapido.id){clearInterval(state.rapido.id);state.rapido.id=null;}
+ state.tab=id;
+ $$(".tab").forEach(t=>t.classList.toggle("act",t.dataset.tab===id));
+ TABS.forEach(k=>{const s=$("#p-"+k);if(s)s.hidden=k!==id;});
+ if(id==="flash")renderFlash();
+ try{history.replaceState(null,"","#"+id);}catch{}
+}
+window.switchTab=switchTab;
+
+/* arranque blindado e idempotente */
+function boot(){
+ if(window.__usicamm_boot)return;window.__usicamm_boot=true;
+ if(!window.USICAMM_DATA||!window.USICAMM_Q||!window.USICAMM_MEMO||!window.USICAMM_FLASH){
+   document.querySelector("main").innerHTML="<div class='panel'><h2>⚠️ No se pudieron cargar los datos</h2><p>Recarga la página. Si persiste, revisa tu conexión.</p></div>";return;
+ }
+ state.selTemas=new Set(window.USICAMM_DATA.temas.map(t=>t.id));
+ renderGuia();buildExamenUI();renderHist();renderCustoms();
+ $("#cTema").innerHTML=window.USICAMM_DATA.temas.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join("");
+ $("#exNum").onchange=e=>{state.num=+e.target.value;updateExCount();};
+ $("#btnIniciar").onclick=()=>{state.num=+$("#exNum").value;state.mezclar=$("#exMezclar").checked;store.set("inclCustom",$("#inclCustom").checked);iniciarExamen();};
+ $("#inclCustom").onchange=e=>{store.set("inclCustom",e.target.checked);updateExCount();};
+ $("#btnMemo6").onclick=()=>iniciarMemo(6);$("#btnMemo9").onclick=()=>iniciarMemo(9);$("#btnMemo12").onclick=()=>iniciarMemo(12);
+ $("#btnRapido").onclick=iniciarRapido;
+ $("#flashFiltro").onchange=e=>{state.flashFiltro=e.target.value||null;state.flashIdx=0;state.flashLado=0;renderFlash();};
+ $("#btnGuardarQ").onclick=guardarCustom;
+ $("#btnGuardarF").onclick=guardarFlash;
+ document.addEventListener("keydown",e=>{
+   if(state.tab!=="flash")return;
+   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+   if(e.key==="ArrowRight"){sigFlash();}
+   else if(e.key==="ArrowLeft"){const n=state.flashLista.length||1;state.flashIdx=(state.flashIdx-1+n)%n;state.flashLado=0;renderFlash();}
+   else if(e.key===" "||e.key==="Enter"){if(e.target===document.body){e.preventDefault();state.flashLado=1-state.flashLado;renderFlash();}}
+ });
+ const h=(location.hash||"").replace("#","");
+ iniciarMemo(9);
+ switchTab(TABS.includes(h)?h:"guia");
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+
+</script>
+</body>
+</html>
